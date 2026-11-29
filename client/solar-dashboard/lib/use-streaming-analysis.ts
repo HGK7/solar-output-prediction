@@ -177,14 +177,25 @@ export function useStreamingAnalysis() {
     cancelRef.current = null;
     isStreamingRef.current = false;
 
-    // Transition: complete -> idle after grace period.
-    // Never keep the UI in a loading stage when the stream has ended.
-    const requiredEvents = ["prediction", "financial"];
-    const missingEvents = requiredEvents.filter((e) => !receivedEventsRef.current.has(e));
-
-    updateState({
-      stage: "complete",
-      error: missingEvents.length > 0 ? `Missing events: ${missingEvents.join(", ")}` : null,
+    // Prefer the SSE event set; if a race cleared it but React state already
+    // has numbers (common when re-running during a slow explanation), trust state.
+    setState((prev) => {
+      const hasPrediction =
+        receivedEventsRef.current.has("prediction") || Boolean(prev.prediction);
+      const hasFinancial =
+        receivedEventsRef.current.has("financial") || Boolean(prev.financial);
+      const missingEvents = [
+        ...(!hasPrediction ? (["prediction"] as const) : []),
+        ...(!hasFinancial ? (["financial"] as const) : []),
+      ];
+      return {
+        ...prev,
+        stage: "complete",
+        error:
+          missingEvents.length > 0
+            ? `Missing events: ${missingEvents.join(", ")}`
+            : null,
+      };
     });
 
     setTimeout(() => {

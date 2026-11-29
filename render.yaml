@@ -16,6 +16,10 @@ services:
     envVars:
       - key: GEMINI_API_KEY
         sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.6-flash
       - key: CORS_ORIGINS
         value: "https://zenith.hrishikeshgk.dev,https://solar-dashboard-bay.vercel.app,https://solar-dashboard-git-solar-ai-system-hrishi0107-8132s-projects.vercel.app"
       - key: FLASK_DEBUG

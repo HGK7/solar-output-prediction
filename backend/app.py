@@ -353,7 +353,25 @@ def create_app() -> Flask:
             context = sanitize_untrusted_text(str(payload.get("context") or ""), max_len=600) or None
             client_ip = extract_client_ip(request.headers, request.remote_addr)
             resolved = resolve_gemini_key(request.headers, client_ip=client_ip)
-            answer = rag_service.ask(question, context=context, api_key=resolved.api_key)
+            from services.analysis_pipeline import LLM_CALL_TIMEOUT_S, call_with_timeout
+
+            try:
+                answer = call_with_timeout(
+                    lambda: rag_service.ask(
+                        question, context=context, api_key=resolved.api_key
+                    ),
+                    seconds=LLM_CALL_TIMEOUT_S,
+                )
+            except TimeoutError:
+                return (
+                    jsonify(
+                        {
+                            "error": "The guide took too long to answer. Try again in a moment.",
+                            "is_refusal": True,
+                        }
+                    ),
+                    504,
+                )
             answer["key_source"] = resolved.key_source
             return jsonify(answer)
         except QuotaExceededError:

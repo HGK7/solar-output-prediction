@@ -1,44 +1,100 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BarChart3, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LegalFooter } from "@/components/legal-footer";
 
 const WORKFLOW = [
   {
     title: "Pin your roof or site",
-    body: "Choose a location on the map, enter your monthly electric bill or target kW, and pick your grid or battery setup.",
-    icon: MapPin,
+    body: (
+      <>
+        Choose a location on the map. Enter your{" "}
+        <strong className="font-semibold text-foreground">monthly electric bill</strong> or
+        target system size, then pick{" "}
+        <strong className="font-semibold text-foreground">grid-tied</strong> or{" "}
+        <strong className="font-semibold text-foreground">battery-backed</strong>.
+      </>
+    ),
   },
   {
     title: "Run the solar and cost check",
-    body: "Zenith pulls 38 years of NASA satellite climate data, estimates daily sunlight, and calculates panel count, subsidies, and 25-year payback.",
-    icon: BarChart3,
+    body: (
+      <>
+        Zenith reads{" "}
+        <strong className="font-semibold text-foreground">38 years</strong> of NASA satellite
+        climate data, estimates daily sunlight, sizes the array, applies subsidies, and shows{" "}
+        <strong className="font-semibold text-foreground">25-year payback</strong>.
+      </>
+    ),
   },
   {
-    title: "Compare runs and verify sources",
-    body: "Save sites in your browser, stack new runs as you test different options, and read explanations backed by engineering reports.",
-    icon: ShieldCheck,
+    title: "Compare runs and check sources",
+    body: (
+      <>
+        Save sites in your browser, try different setups as new runs, and read explanations
+        grounded in{" "}
+        <strong className="font-semibold text-foreground">engineering and policy sources</strong>.
+      </>
+    ),
   },
 ] as const;
 
-const CAPABILITIES = [
+const FEATURES = [
   {
-    title: "Satellite climate record",
-    body: "Uses 38-year monthly solar irradiance, temperature, humidity, and wind data from the NASA POWER satellite archive.",
+    title: "Inline comparison",
+    body: (
+      <>
+        On a saved site with more than one run,{" "}
+        <strong className="font-semibold text-foreground">Compare Runs</strong> overlays
+        generation and payback charts and shows side-by-side diffs. Sites and runs stay in your
+        browser.
+      </>
+    ),
   },
   {
-    title: "Practical bill & roof sizing",
-    body: "Converts your monthly electricity bill and available roof area into recommended kW capacity and 400 W panel count.",
+    title: "38 years of data considered",
+    body: (
+      <>
+        Each analysis pulls{" "}
+        <strong className="font-semibold text-foreground">NASA POWER</strong> climatology for the
+        pin: long-term monthly sunlight, temperature, humidity, and wind. That is a climate
+        average, not a day-ahead forecast.
+      </>
+    ),
   },
   {
-    title: "Grid-tied, hybrid, and off-grid economics",
-    body: "Models net metering, LFP battery storage with 12-year cell replacement, and regional incentives across India, the US, and Europe.",
+    title: "25 years of cashflow planned out",
+    body: (
+      <>
+        Year-by-year bill savings versus net system cost, including degradation and a{" "}
+        <strong className="font-semibold text-foreground">year-12 battery replacement</strong> when
+        storage is on. Subsidies follow the rules for India, the US, or Europe when you select that
+        region.
+      </>
+    ),
   },
   {
-    title: "Source-backed explanations",
-    body: "Answers questions using indexed NREL, IRENA, and policy guides while running exact sizing calculators for every number.",
+    title: "Bill and roof sizing",
+    body: (
+      <>
+        <strong className="font-semibold text-foreground">Guided mode</strong> turns a monthly bill
+        and available roof area into a recommended system size and panel count.{" "}
+        <strong className="font-semibold text-foreground">Engineering mode</strong> lets you set
+        capacity yourself.
+      </>
+    ),
+  },
+  {
+    title: "Grounded explanations",
+    body: (
+      <>
+        Written explanations and Solar Guide answers use cited knowledge-base material.{" "}
+        <strong className="font-semibold text-foreground">kWh, cost, and payback</strong> come from
+        the ML sunlight estimate and fixed financial formulas, not from the language model.
+      </>
+    ),
   },
 ] as const;
 
@@ -61,66 +117,70 @@ export default function AboutPage() {
           </Button>
         </div>
 
-        <header className="mb-12 max-w-2xl space-y-3">
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+        <header className="mb-14 w-full space-y-5">
+          <h1 className="font-editorial text-3xl font-medium tracking-[-0.02em] text-foreground text-balance md:text-4xl">
             About Zenith
           </h1>
-          <p className="text-base leading-relaxed text-muted-foreground">
-            Zenith helps homeowners, business owners, and site planners evaluate solar installations with transparent math and cited data sources.
+          <p className="max-w-none text-pretty text-base leading-[1.65] text-muted-foreground md:text-lg md:leading-relaxed">
+            Zenith helps homeowners, business owners, and site planners evaluate solar
+            installations with{" "}
+            <em className="not-italic font-editorial italic text-foreground">
+              transparent math
+            </em>{" "}
+            and{" "}
+            <em className="not-italic font-editorial italic text-foreground">
+              cited data sources
+            </em>
+            . It is a{" "}
+            <strong className="font-semibold text-foreground">side project</strong>: the savings
+            and payback figures are planning estimates under your stated assumptions, not a
+            guarantee or a substitute for a licensed advisor or installer.
           </p>
         </header>
 
         <div className="divide-y divide-tile-border border-y border-tile-border">
-          <section className="py-10">
-            <h2 className="mb-6 text-xl font-semibold tracking-tight text-foreground">
+          <section className="py-12">
+            <h2 className="mb-10 text-xl font-semibold tracking-tight text-foreground underline decoration-[#F59E0B]/70 decoration-2 underline-offset-[6px]">
               How it works
             </h2>
-            <div className="grid gap-8 md:grid-cols-3">
-              {WORKFLOW.map((step) => {
-                const Icon = step.icon;
-                return (
-                  <div key={step.title} className="space-y-2.5">
-                    <div className="flex size-9 items-center justify-center rounded-lg bg-primary/12 text-primary">
-                      <Icon className="size-4" aria-hidden />
-                    </div>
-                    <h3 className="text-base font-medium text-foreground">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {step.body}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="py-10">
-            <h2 className="mb-6 text-xl font-semibold tracking-tight text-foreground">
-              What is included
-            </h2>
-            <div className="grid gap-8 sm:grid-cols-2">
-              {CAPABILITIES.map((item) => (
-                <div key={item.title} className="space-y-1.5">
-                  <h3 className="text-base font-medium text-foreground">
-                    {item.title}
+            <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+              {WORKFLOW.map((step) => (
+                <div key={step.title} className="space-y-3">
+                  <h3 className="text-base font-semibold tracking-tight text-foreground underline decoration-foreground/25 decoration-1 underline-offset-[5px]">
+                    {step.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {item.body}
-                  </p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{step.body}</p>
                 </div>
               ))}
             </div>
           </section>
 
-          <section className="py-10">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="space-y-1">
-                <h2 className="text-lg font-semibold tracking-tight text-foreground">
-                  Inspect our methodology and privacy commitments
+          <section className="py-12">
+            <h2 className="mb-10 text-xl font-semibold tracking-tight text-foreground underline decoration-[#F59E0B]/70 decoration-2 underline-offset-[6px]">
+              Features
+            </h2>
+            <ul className="grid gap-10 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12">
+              {FEATURES.map((item) => (
+                <li key={item.title} className="space-y-3">
+                  <h3 className="text-base font-semibold tracking-tight text-foreground underline decoration-foreground/25 decoration-1 underline-offset-[5px]">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="py-12">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-xl space-y-3">
+                <h2 className="text-lg font-semibold tracking-tight text-foreground underline decoration-[#F59E0B]/70 decoration-2 underline-offset-[6px]">
+                  Methodology and privacy
                 </h2>
-                <p className="text-sm text-muted-foreground">
-                  Read how calculations work, what physical checks your roof needs, and how browser storage protects your privacy.
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  How the sunlight and cost math works, what still needs a{" "}
+                  <strong className="font-semibold text-foreground">physical roof check</strong>,
+                  and how saved sites stay in your browser.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
@@ -129,6 +189,9 @@ export default function AboutPage() {
                 </Button>
                 <Button asChild variant="outline" size="sm">
                   <Link href="/privacy">Privacy Policy</Link>
+                </Button>
+                <Button asChild variant="outline" size="sm">
+                  <Link href="/terms">Terms</Link>
                 </Button>
               </div>
             </div>

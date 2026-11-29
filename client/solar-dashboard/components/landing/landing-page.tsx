@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, GitCompare } from "lucide-react";
 import {
@@ -9,7 +10,6 @@ import {
   useZenithPreferences,
   type ReferenceSite,
 } from "@/context/zenith-preferences-context";
-import { RichTooltip } from "@/components/ui/rich-tooltip";
 import { SolarNewsFeed } from "@/components/landing/solar-news-feed";
 import { RealPlantsProof } from "@/components/landing/real-plants-proof";
 import { LegalFooter } from "@/components/legal-footer";
@@ -42,92 +42,73 @@ export function LandingPage() {
 
   return (
     <div>
-      {/* 1. EDITORIAL HERO SECTION */}
-      <section className={`border-b ${PALETTE.rule} ${PALETTE.plane}`}>
+      {/* 1. EDITORIAL HERO — sized to one viewport under the top nav on desktop */}
+      <section
+        className={`border-b ${PALETTE.rule} ${PALETTE.plane} lg:h-[calc(100dvh-60px)] lg:max-h-[calc(100dvh-60px)] lg:overflow-hidden`}
+      >
         <div
-          className={`grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x ${PALETTE.divide}`}
+          className={`grid h-full grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x ${PALETTE.divide}`}
         >
           {/* Left 7 Cols: Editorial Value Proposition & Actions */}
-          <div className="lg:col-span-7 p-8 sm:p-12 lg:px-14 lg:py-10 flex flex-col justify-between">
-            <div className="space-y-6 max-w-2xl">
-              <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[48px] font-medium tracking-tight leading-[1.08]">
-                Know what your roof will generate before you talk to an
+          <div className="flex flex-col justify-center p-8 sm:p-10 lg:col-span-7 lg:px-12 lg:py-10 xl:px-14 xl:py-12">
+            <div className="max-w-[38rem] space-y-6">
+              <h1 className="font-editorial text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-balance sm:text-5xl lg:text-[2.75rem]">
+                Know what your roof will generate
+                <br className="hidden sm:block" />
+                {" "}
+                <span className="italic">before</span> you talk to an
                 installer.
               </h1>
 
               <p
-                className={`text-base sm:text-lg ${PALETTE.subInk} leading-relaxed`}
+                className={`max-w-[36ch] text-pretty text-base leading-[1.55] sm:max-w-none sm:text-lg sm:leading-relaxed ${PALETTE.subInk}`}
               >
                 Pin any home, small business, or industrial facility. Zenith
-                combines 38 years of NASA satellite sunlight records with local
-                electricity tariffs and subsidies to calculate your true monthly
-                savings and payback crossover.
+                combines{" "}
+                <span className="font-mono-tech font-semibold tabular-nums text-[#18181B]">
+                  38 years
+                </span>{" "}
+                of NASA satellite sunlight records with local electricity tariffs
+                and subsidies to calculate your{" "}
+                <em className="not-italic font-editorial italic text-[#18181B]">
+                  true monthly savings
+                </em>{" "}
+                and payback crossover.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleStartGuidedPlan}
-                  className="px-6 py-3.5 bg-[#F59E0B] text-[#18181B] font-semibold text-sm flex items-center gap-2.5 hover:bg-[#f59e0b]/90 transition-colors"
+              <div className="space-y-3 pt-1">
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleStartGuidedPlan}
+                    className="flex items-center gap-2.5 bg-[#F59E0B] px-6 py-3 text-sm font-semibold text-[#18181B] transition-colors hover:bg-[#f59e0b]/90"
+                  >
+                    <span>Start Your Roof &amp; Bill Plan</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleInspectSavedSiteDiff}
+                    className={`flex items-center gap-2 border px-5 py-3 text-sm font-medium transition-colors ${PALETTE.rule} ${PALETTE.well} ${PALETTE.hoverPlane}`}
+                  >
+                    <GitCompare className="w-4 h-4 text-[#F59E0B]" />
+                    <span>Compare Saved Site Runs</span>
+                  </button>
+                </div>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-[#D97706] underline decoration-[#F59E0B]/50 underline-offset-[3px] transition-colors hover:text-[#18181B] hover:decoration-[#18181B]"
                 >
-                  <span>Start Your Roof &amp; Bill Plan</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleInspectSavedSiteDiff}
-                  className={`px-5 py-3.5 border ${PALETTE.rule} ${PALETTE.well} text-sm font-medium flex items-center gap-2 ${PALETTE.hoverPlane} transition-colors`}
-                >
-                  <GitCompare className="w-4 h-4 text-[#F59E0B]" />
-                  <span>Compare Saved Site Runs</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Bottom Trust Bar with Rich Tooltips */}
-            <div
-              className={`mt-8 pt-5 border-t ${PALETTE.rule} grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs`}
-            >
-              <div>
-                <div className="font-semibold">
-                  <RichTooltip termKey="irradiance">
-                    38-Year NASA Sunlight Archive
-                  </RichTooltip>
-                </div>
-                <p className={`${PALETTE.subInk} mt-1`}>
-                  Verified daily sunshine &amp; seasonal cloud cover for any
-                  coordinate.
-                </p>
-              </div>
-
-              <div>
-                <div className="font-semibold">
-                  <RichTooltip termKey="payback">
-                    Defensible 25-Year Cashflow
-                  </RichTooltip>
-                </div>
-                <p className={`${PALETTE.subInk} mt-1`}>
-                  Models India PM Surya Ghar, US 30% ITC, and European VAT
-                  grants.
-                </p>
-              </div>
-
-              <div>
-                <div className="font-semibold">
-                  <RichTooltip termKey="lfp_battery">
-                    Stacked Runs &amp; Inline Diffs
-                  </RichTooltip>
-                </div>
-                <p className={`${PALETTE.subInk} mt-1`}>
-                  Compare Grid-Tied vs. Hybrid LFP battery setups side-by-side.
-                </p>
+                  Learn more about the project
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
               </div>
             </div>
           </div>
 
           {/* Right 5 Cols: real-plant accuracy check */}
-          <div className="lg:col-span-5">
+          <div className="min-h-0 lg:col-span-5 lg:h-full">
             <RealPlantsProof onRunPlant={handleSelectReferenceSite} />
           </div>
         </div>

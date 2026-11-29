@@ -64,17 +64,22 @@ class PortfolioInsightsService:
             aggregates=json.dumps(aggregates, indent=2),
             sites=json.dumps(stats["sites"], indent=2),
         )
-        logger.info("Portfolio insights for %d sites", len(cleaned))
-        response = client.models.generate_content(
-            model=Config.GEMINI_MODEL,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=_SYSTEM_INSTRUCTION,
-                temperature=Config.LLM_TEMPERATURE,
-                response_mime_type="application/json",
-            ),
-        )
+        from utils.gemini_generate import call_with_model_fallback
 
+        logger.info("Portfolio insights for %d sites", len(cleaned))
+
+        def _generate(model: str):
+            return client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=_SYSTEM_INSTRUCTION,
+                    temperature=Config.LLM_TEMPERATURE,
+                    response_mime_type="application/json",
+                ),
+            )
+
+        response = call_with_model_fallback(_generate, label="portfolio")
         parsed = self._parse_response(response.text)
         parsed["stats"] = stats
         return parsed

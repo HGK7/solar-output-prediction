@@ -178,7 +178,7 @@ export function PlannerResultsStep({
             onClick={onRerun}
             className="mt-4 bg-[#F59E0B] px-5 py-2.5 text-xs font-semibold text-[#18181B]"
           >
-            Run Solar Analysis
+            Run analysis
           </button>
         ) : null}
       </div>

@@ -129,7 +129,7 @@ def test_rag_service_executes_deterministic_sizing_and_battery_comparison_tools(
             }
             return SimpleNamespace(content=json.dumps(payload))
 
-    monkeypatch.setattr(rag, "_get_llm", lambda api_key=None: FakeLLM())
+    monkeypatch.setattr(rag, "_get_llm", lambda api_key=None, model=None: FakeLLM())
 
     question = (
         "How many kW do I need for a $150/month bill in Texas with 45 m2 roof area, "

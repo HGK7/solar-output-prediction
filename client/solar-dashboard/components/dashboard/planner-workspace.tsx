@@ -11,6 +11,7 @@ import {
   Lock,
   Play,
   RotateCcw,
+  Save,
 } from "lucide-react";
 import {
   PALETTE,
@@ -263,6 +264,20 @@ export function PlannerWorkspace({
           <div className="flex items-center gap-2">
             <button
               type="button"
+              onClick={onSaveAnalysis}
+              disabled={!hasBackendResults(analysis) || isSimulating}
+              title={
+                hasBackendResults(analysis)
+                  ? "Save this run to Portfolio"
+                  : "Run an analysis before saving"
+              }
+              className={`flex items-center gap-2 border px-4 py-2.5 text-xs font-semibold disabled:opacity-50 ${palette.rule} ${palette.plane} ${palette.hoverPlane}`}
+            >
+              <Save className="h-3.5 w-3.5" />
+              <span>Save</span>
+            </button>
+            <button
+              type="button"
               onClick={onExecuteSimulation}
               disabled={isSimulating || apiOffline || !hasLocation || !!inputIssue}
               title={inputIssue ?? undefined}
@@ -275,10 +290,12 @@ export function PlannerWorkspace({
                   : !hasLocation
                     ? "Pin a location first"
                     : isSimulating
-                      ? "Calculating..."
+                      ? "Calculating…"
                       : inputIssue
                         ? "Check sizing inputs"
-                        : "Run Solar Analysis"}
+                        : hasBackendResults(analysis)
+                          ? "Re-run analysis"
+                          : "Run analysis"}
               </span>
             </button>
           </div>
@@ -426,13 +443,20 @@ export function PlannerWorkspace({
                   setSetupMode("guided");
                   handleToggleReadingDepth("simple");
                 }}
-                className={`px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`px-3.5 py-1.5 text-left text-xs font-medium transition-colors ${
                   setupMode === "guided"
                     ? "bg-[#18181B] text-[#FAF8F5]"
                     : palette.subInk
                 }`}
               >
-                Guided Bill &amp; Roof Sizer
+                <span className="block">Guided Bill &amp; Roof Sizer</span>
+                <span
+                  className={`mt-0.5 block text-[10px] font-normal ${
+                    setupMode === "guided" ? "text-[#F59E0B]" : "opacity-80"
+                  }`}
+                >
+                  For beginners — start from your bill
+                </span>
               </button>
               <button
                 type="button"
@@ -440,13 +464,20 @@ export function PlannerWorkspace({
                   setSetupMode("engineering");
                   handleToggleReadingDepth("detailed");
                 }}
-                className={`px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`px-3.5 py-1.5 text-left text-xs font-medium transition-colors ${
                   setupMode === "engineering"
                     ? "bg-[#18181B] text-[#FAF8F5]"
                     : palette.subInk
                 }`}
               >
-                Engineering Setup
+                <span className="block">Engineering Setup</span>
+                <span
+                  className={`mt-0.5 block text-[10px] font-normal ${
+                    setupMode === "engineering" ? "text-[#F59E0B]" : "opacity-80"
+                  }`}
+                >
+                  For engineers — set capacity yourself
+                </span>
               </button>
             </div>
           </div>

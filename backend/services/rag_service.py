@@ -586,19 +586,20 @@ class RAGService:
 
         return tool_calls
 
-    def _get_llm(self, api_key: str | None = None):
+    def _get_llm(self, api_key: str | None = None, model: str | None = None):
         from langchain_google_genai import ChatGoogleGenerativeAI
 
         active_key = (api_key or Config.GEMINI_API_KEY or "").strip()
+        model_name = (model or Config.GEMINI_MODEL).strip()
         if custom := (api_key or "").strip():
             return ChatGoogleGenerativeAI(
-                model=Config.GEMINI_MODEL,
+                model=model_name,
                 google_api_key=custom,
                 temperature=Config.LLM_TEMPERATURE,
             )
-        if self._llm is None:
+        if self._llm is None or getattr(self._llm, "model", None) != model_name:
             self._llm = ChatGoogleGenerativeAI(
-                model=Config.GEMINI_MODEL,
+                model=model_name,
                 google_api_key=active_key,
                 temperature=Config.LLM_TEMPERATURE,
             )
@@ -663,9 +664,12 @@ class RAGService:
             len(docs),
             len(tool_calls),
         )
-        llm = self._get_llm(active_key)
-        response = llm.invoke(prompt)
+        from utils.gemini_generate import call_with_model_fallback
 
+        def _invoke(model: str):
+            return self._get_llm(active_key, model=model).invoke(prompt)
+
+        response = call_with_model_fallback(_invoke, label="ask")
         parsed = self._parse_response(response.content)
         if not parsed.get("citations") and not parsed.get("is_refusal", False):
             parsed["citations"] = citations

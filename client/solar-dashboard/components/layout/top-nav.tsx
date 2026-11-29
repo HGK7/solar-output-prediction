@@ -233,40 +233,53 @@ export function TopNav() {
               </div>
             </Link>
 
-            {/* Primary Navigation */}
-            <nav aria-label="Primary" className="flex items-center overflow-x-auto">
-              <div
-                className={`inline-flex border ${PALETTE.rule} ${PALETTE.well} p-0.5`}
-              >
-                {navItems.map((item) =>
-                  item.href ? (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      aria-current={item.active ? "page" : undefined}
-                      className={`px-3.5 py-1.5 text-xs transition-colors flex items-center gap-1.5 whitespace-nowrap ${
-                        item.active
-                          ? "bg-[#F59E0B] text-[#18181B] font-semibold"
-                          : `${PALETTE.subInk} hover:text-[#18181B]`
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                    </Link>
-                  ) : (
-                    <span
-                      key={item.id}
-                      role="link"
-                      aria-disabled="true"
-                      title={item.disabledReason}
-                      className={`px-3.5 py-1.5 text-xs whitespace-nowrap cursor-not-allowed opacity-50 ${PALETTE.subInk}`}
-                    >
-                      {item.label}
-                    </span>
-                  ),
-                )}
-              </div>
-            </nav>
+            {/* Primary Navigation + Solar Guide (header entry avoids covering planner CTAs) */}
+            <div className="flex items-center gap-2">
+              <nav aria-label="Primary" className="flex items-center overflow-x-auto">
+                <div
+                  className={`inline-flex border ${PALETTE.rule} ${PALETTE.well} p-0.5`}
+                >
+                  {navItems.map((item) =>
+                    item.href ? (
+                      <Link
+                        key={item.id}
+                        href={item.href}
+                        aria-current={item.active ? "page" : undefined}
+                        className={`px-3.5 py-1.5 text-xs transition-colors flex items-center gap-1.5 whitespace-nowrap ${
+                          item.active
+                            ? "bg-[#F59E0B] text-[#18181B] font-semibold"
+                            : `${PALETTE.subInk} hover:text-[#18181B]`
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                      </Link>
+                    ) : (
+                      <span
+                        key={item.id}
+                        role="link"
+                        aria-disabled="true"
+                        title={item.disabledReason}
+                        className={`px-3.5 py-1.5 text-xs whitespace-nowrap cursor-not-allowed opacity-50 ${PALETTE.subInk}`}
+                      >
+                        {item.label}
+                      </span>
+                    ),
+                  )}
+                </div>
+              </nav>
 
+              {!assistantOpen && (
+                <button
+                  type="button"
+                  onClick={() => setAssistantOpen(true)}
+                  aria-label="Open Solar Guide"
+                  title="Solar Guide"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F59E0B] text-[#18181B] transition-colors hover:bg-[#D97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18181B]"
+                >
+                  <MessageSquare className="h-4 w-4" aria-hidden />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </header>
@@ -291,18 +304,6 @@ export function TopNav() {
             </button>
           </div>
         </aside>
-      )}
-
-      {!assistantOpen && (
-        <button
-          type="button"
-          onClick={() => setAssistantOpen(true)}
-          aria-label="Open Solar Guide"
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-[#F59E0B] px-4 py-3 text-sm font-semibold text-[#18181B] shadow-[0_12px_32px_-8px_rgba(24,24,27,0.35)] transition-colors hover:bg-[#D97706] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18181B]"
-        >
-          <MessageSquare className="h-4 w-4" aria-hidden />
-          <span className="hidden sm:inline">Solar Guide</span>
-        </button>
       )}
 
       {/* Slide-Over Drawer: Cited Solar Guide & Engineering Q&A */}

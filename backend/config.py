@@ -14,7 +14,10 @@ class Config:
 
     # --- Gemini LLM ---
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
-    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+    # Free-tier friendly default; override with GEMINI_MODEL on the host.
+    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    # Used once after a transient 503 on the primary (optional).
+    GEMINI_FALLBACK_MODEL: str = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.6-flash")
     LLM_TEMPERATURE: float = 0.1  # Low temperature for deterministic explanations
 
     # --- Data & Models ---
